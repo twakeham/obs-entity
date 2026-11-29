@@ -26,7 +26,7 @@ You rarely need to touch this YAML. The [properties form](/reference/properties-
 
 ### Turning an existing note into an entity
 
-- **Convert current note to entity** (a command), or **Convert to entity…** in the note's file menu, asks for a type. Values already in the note are kept, and the type's missing fields are added empty.
+- **Convert current note to entity** (a command), or **Convert to entity…** in the note's file menu, asks for a type. Values already in the note are kept, and the type's missing fields are added with their defaults (empty if they have none), as with **Change type…**.
 - Notes that aren't entities show a **Convert to entity** button in the [side panel](/reference/side-panel).
 - **Create entity type from this note…** (file menu) works out a whole new type from a note's properties. See [Types and groups](/reference/types#creating-a-type-from-a-note).
 

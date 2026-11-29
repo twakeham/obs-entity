@@ -49,7 +49,7 @@ Tasks often come out of meetings. Add one more type to link them to:
 
 1. Create a **Meeting** type (purple, the `calendar-days` icon) with its own statuses: `planned`, `held`, `cancelled`.
 2. Give it fields:
-   - **Date** — a **Date** field. Make it required (on its **General** tab): every meeting needs a date.
+   - **Date** — a **Date** field. Make it required (on its **Validation** tab, turn on **Required**): every meeting needs a date.
    - **Agenda** — a **List** field, for one item per line.
 3. On its **Relationships** tab, add **Attendees**: links to **Person**, called `Meetings` on the other note, and **Many** per meeting.
 4. Save it.

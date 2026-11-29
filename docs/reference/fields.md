@@ -54,7 +54,7 @@ A tab with a problem in it gets a red dot.
 | **Frontmatter key** | The property name in each note, such as `due_date`. It follows the label until you edit it. Keys start with a lowercase letter and use only lowercase letters, digits and underscores, and can't be `entity`, `status`, `tags`, `aliases`, `related` or `order`. After renaming a saved field's key, the line underneath shows its old key, and saving offers to update existing notes. |
 | **Description** | Help text, shown under the field in the create dialog (and wherever a form layout asks for it). |
 | **Default** | What new notes start with. See [Defaults](#defaults). |
-| **Show in the create dialog** | Asks for the field when you create a note. Turned off, the field sits under **Show N more fields**. New fields start with it on. Calculated fields are never in the create dialog. |
+| **Show in the create dialog** | Asks for the field when you create a note. Turned off, the field sits under **Show N more fields**. New fields start with it on. Calculated fields are never in the create dialog. If the type has a [form layout](/reference/form-layouts#in-the-create-dialog), the layout decides instead, and this setting isn't used. |
 
 ## Field kinds
 

@@ -200,6 +200,7 @@ So tab groups only go at the top level, and the deepest a form goes is tab → c
 
 The create dialog uses the type's layout too:
 
+- The layout decides which fields the dialog shows. Each field's own **Show in the create dialog** setting isn't used while the type has a layout.
 - Frames and tabs with **Show in the create dialog** turned off are left out. They appear when you click **Show N more fields**.
 - Required fields that aren't on show are still asked for, in a frame of their own: **Required** (or **Required and filled in**, when it also holds fields you've already filled in).
 - Fields that aren't placed appear, under **Other fields**, with **Show N more fields**.

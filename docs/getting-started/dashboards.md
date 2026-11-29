@@ -21,7 +21,7 @@ In the Entity Browser's **Entities** tab, click **+**, choose **New dashboard** 
 
 ![The Open tasks card](../images/getting-started/dashboard-card.png)
 
-Click **Save** at the top right. Changes aren't kept until you do; **Discard** throws them away.
+Click **Save** at the top right. Changes aren't kept until you do; **Discard** throws them away. Either one leaves edit mode, so click **Edit** to carry on.
 
 ## More components
 
@@ -35,7 +35,7 @@ Add a few more the same way:
 | **List** "Due next" | Tasks; Status is none of *done*; fields *Priority* and *Due*; sorted by Due; at most 6. |
 | **Button** "New task" | Action: create a new *Task*. |
 
-Arrange them, click **Save**, then **Done** to leave edit mode:
+Arrange them and click **Save**, which also leaves edit mode:
 
 ![The Team dashboard](../images/getting-started/dashboard.png)
 
@@ -48,7 +48,7 @@ Now make the dashboard show one person's work at a time.
 1. Click **Edit**, and add a **Filter**. Make it a **Note** filter for **People**, titled `Person`.
 2. Select the **Open tasks** card and add a condition: **Assignee — links to any of —** then choose the **filter button** next to the value, so it reads *[Person]*.
 3. Do the same for the other cards, the chart and the list.
-4. Save, and leave edit mode.
+4. Click **Save**.
 
 Pick **Ada Lovelace** in the filter, and every part follows:
 
