@@ -163,8 +163,10 @@ export function calendarRunDef(def: ViewDef): ViewDef {
 	const c = calendarOf(def);
 	const layout = layoutOf(def);
 	const color = c.colorBy && c.colorBy !== "none" ? [c.colorBy] : [];
-	const ids = [...shownFieldIds(def, layout), ...color];
-	return { ...def, columns: [NAME_COLUMN, ...[...new Set(ids)].map((id) => defFor(def, id))], group: layout === "week" && c.swimlanes ? [c.swimlanes] : [] };
+	const lanes = layout === "week" && c.swimlanes ? [c.swimlanes] : [];
+	// The swimlane column goes along (not shown) so a formula or roll-up swimlane keeps its definition.
+	const ids = [...shownFieldIds(def, layout), ...color, ...lanes.map((l) => l.by)];
+	return { ...def, columns: [NAME_COLUMN, ...[...new Set(ids)].map((id) => defFor(def, id))], group: lanes };
 }
 
 // ---------------------------------------------------------------- entries

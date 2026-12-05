@@ -470,6 +470,12 @@ describe("formula columns", () => {
 	const F = (raw: Record<string, unknown>) => runView(view({ types: ["project"], ...raw }), ROWS, ctx);
 	const vals = (raw: Record<string, unknown>, id: string) => F(raw).rows.map((r) => `${r.row.name}=${r.cells[id]?.error ? `!${r.cells[id].error}` : r.cells[id]?.text}`);
 
+	it("group by a formula column (its definition used though the column isn't shown)", () => {
+		const r = F({ columns: ["name", { formula: 'if(count([Team]) > 1, "big", "small")', label: "Size", id: "size" }], group: ["size"] });
+		expect(r.columns.map((c) => c.id)).toEqual(["name"]);
+		expect(r.groups!.map((g) => `${g.label}: ${g.rows.map((x) => x.row.name).join(",")}`)).toEqual(["big: Apollo", "small: Lander,Project 2,Project 10"]);
+	});
+
 	it("compute per row, with an inferred kind used for sorting and filtering", () => {
 		const raw = { columns: [{ formula: "[due] - today()", label: "Days left", id: "left" }], sort: [{ by: "left", dir: "asc" }] };
 		const r = F(raw);

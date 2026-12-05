@@ -97,7 +97,8 @@ export function cardFieldIds(def: ViewDef): string[] {
  */
 export function boardRunDef(def: ViewDef): ViewDef {
 	const b = boardOf(def);
-	const ids = [...cardFieldIds(def), ...(b.buckets ? [b.buckets] : [])];
+	// The swimlane column goes along (not shown) so a formula or roll-up swimlane keeps its definition.
+	const ids = [...cardFieldIds(def), ...(b.buckets ? [b.buckets] : []), ...(b.swimlanes ? [b.swimlanes.by] : [])];
 	const columns = [NAME_COLUMN, ...[...new Set(ids)].map((id) => defFor(def, id))];
 	return { ...def, columns, group: b.swimlanes ? [b.swimlanes] : [] };
 }

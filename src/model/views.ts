@@ -2395,10 +2395,11 @@ export function runView(def: ViewDef, all: ViewRow[], ctx: ViewContext, search =
 	const known = new Map(columns.map((c) => [c.id, c]));
 	const rules = def.highlight ?? [];
 	const extra = [...filterFields(def.filters), ...def.sort.map((s) => s.by), ...def.group.map((g) => g.by), ...rules.flatMap((r) => filterFields(r.when))];
+	// The view's own definitions (formulas, roll-ups, labels) for columns used but not shown, e.g. a grouping level.
+	const ownDefs = new Map(def.columns.map((c) => [c.id, c]));
 	for (const id of extra) if (!known.has(id)) {
-		const fromId = columnFromId(id);
-		// Roll-up / formula ids only exist as columns; field-looking ids that aren't fields stay unknown.
-		const resolved = resolveColumn(fromId, def, ctx);
+		// Field-looking ids that aren't fields stay unknown.
+		const resolved = resolveColumn(ownDefs.get(id) ?? columnFromId(id), def, ctx);
 		if (!resolved.invalid) known.set(id, resolved);
 	}
 	const shown = new Set(columns.map((c) => c.id));

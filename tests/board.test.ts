@@ -62,6 +62,12 @@ const board = (raw: Record<string, unknown>) => {
 const summary = (bs: { key: string; rows: { row: ViewRow }[] }[]) => Object.fromEntries(bs.map((b) => [b.key, b.rows.map((r) => r.row.name).join(",")]));
 
 describe("board definition", () => {
+	it("swimlanes by a formula column", () => {
+		const def = view({ kind: "board", types: ["project"], columns: ["name", "status", { formula: 'if([Owner] = "Ada", "Ada\'s", "Others")', label: "Whose", id: "whose" }], board: { buckets: "status", swimlanes: { by: "whose" } } });
+		const res = runView(boardRunDef(def), ROWS, ctx);
+		expect(res.groups!.map((g) => `${g.label}: ${g.rows.map((x) => x.row.name).join(",")}`)).toEqual(["Ada's: Apollo,Zeta", "Others: Lander,Orbit"]);
+	});
+
 	it("round-trips board settings under board:, leaving out defaults", () => {
 		const raw = {
 			kind: "board",
@@ -171,7 +177,7 @@ describe("card fields", () => {
 	it("run as name, the card fields and the bucket column, grouped by the swimlane only", () => {
 		const def = view({ columns: ["name", "status", { formula: "1+1", label: "Two" }], group: ["status", "owner"], board: { buckets: "status", cardFields: ["two", "due"], swimlanes: "owner" } });
 		const run = boardRunDef(def);
-		expect(run.columns.map((c) => `${c.kind}:${c.id}`)).toEqual(["builtin:name", "formula:two", "field:due", "builtin:status"]);
+		expect(run.columns.map((c) => `${c.kind}:${c.id}`)).toEqual(["builtin:name", "formula:two", "field:due", "builtin:status", "field:owner"]);
 		expect(run.group).toEqual([{ by: "owner" }]);
 		expect(boardRunDef({ ...def, board: { ...def.board!, swimlanes: undefined } }).group).toEqual([]);
 	});
